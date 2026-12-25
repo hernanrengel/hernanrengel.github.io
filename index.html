@@ -3,234 +3,269 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hernan Rengel portfolio</title>
-<meta name="claude:search" content="An interactive portfolio for a senior software engineer, built as a multi-agent system. Visitors ask questions in a chat; an orchestrator node routes each one across a live agent graph to specialist agents for frontend, backend, async, AI, cloud and leadership, which answer with the engineer's real experience. Dark, glowing node-graph look like LangGraph or an AI agent playground.">
+<title>Hernan Rengel, Senior AI Engineer</title>
+<meta name="description" content="Senior AI Engineer building LLM agents, RAG and the backend systems behind them. 9+ years in production software. Ask this page about my work.">
+<link rel="canonical" href="https://hernanrengel.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Hernan Rengel, Senior AI Engineer">
+<meta property="og:description" content="LLM agents, RAG and the backend systems behind them. Ask the page about my work.">
+<meta property="og:url" content="https://hernanrengel.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Hernan Rengel Chavez","jobTitle":"Senior AI Engineer","url":"https://hernanrengel.github.io/","email":"mailto:hrengelc@gmail.com","address":{"@type":"PostalAddress","addressCountry":"BO"},"sameAs":["https://www.linkedin.com/in/hernan-rengel-2a713370/","https://github.com/hernanrengel"]}
+</script>
 <style>
-:root{color-scheme:dark;--bg:#0f1218;--p1:#161a22;--p2:#1e2330;--line:#2a3040;--ink:#eef1f6;--mute:#9aa3b5;--fe:#ffcf6b;--be:#6cc4ff;--as:#5fe0c3;--ai:#ff6b57;--cl:#b79cff;--ld:#ff8fc8;--or:#ffffff}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--night:#231a4a;--lilac:#c9c1ec;--ink:#1d1738;--soft:#5b5578;--line:#dcd8ea;--wash:#f4f2fb;
+--ai:#b4155f;--be:#1f5fc4;--as:#0b7568;--fe:#a85400;--cl:#6b3fc9;--ld:#b3371b}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Sora,Inter,sans-serif;line-height:1.05;margin:0}
-a{color:inherit}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
-button{font:inherit;cursor:pointer;color:inherit}
-:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
-.scroll{overflow-x:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #ff9d3c;outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+[data-a=ai]{--c:var(--ai)}[data-a=be]{--c:var(--be)}[data-a=as]{--c:var(--as)}[data-a=fe]{--c:var(--fe)}[data-a=cl]{--c:var(--cl)}[data-a=ld]{--c:var(--ld)}
+
+.hero{background:var(--night);color:#fff}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding-top:20px;padding-bottom:20px}
+.bar strong{font:600 19px "Bricolage Grotesque",sans-serif;margin-right:auto}
+.bar a{color:#fff;text-decoration:none;padding:8px 0}.bar a:hover{text-decoration:underline}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:56px;padding-top:40px;padding-bottom:72px;align-items:start}
+.ask h1{font-size:clamp(40px,5.2vw,66px);font-weight:700;letter-spacing:-.02em}
+.lead{margin-top:22px;font-size:19px;color:var(--lilac);max-width:46ch}
+form{display:flex;gap:8px;margin-top:30px}
+#q{flex:1;height:54px;padding:0 18px;border:0;border-radius:10px;background:#fff;color:var(--ink)}
+#q::placeholder{color:#746e8f}
+.go{height:54px;padding:0 24px;border:0;border-radius:10px;background:#ffb454;color:var(--ink);font-weight:600}
+.go:hover{background:#ffc67d}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{min-height:40px;padding:0 14px;border:1px solid #58498f;border-radius:10px;background:none;color:#fff;font-size:15px}
+.chips button:hover{background:#34286a}
+.cta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;font-weight:600}
+
+.panel{background:#fff;color:var(--ink);border-radius:16px;padding:22px 24px 20px}
+.asked{text-align:center;font-weight:600;max-width:44ch;margin:0 auto;overflow-wrap:anywhere}
+.wires{display:block;width:100%;height:56px;margin-top:8px}
+.wires path{fill:none;stroke:var(--line);stroke-width:2;vector-effect:non-scaling-stroke}
+.wires path.on{stroke:var(--c);stroke-width:3;stroke-dasharray:1;animation:draw .5s ease-out}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.agents{display:grid;grid-template-columns:repeat(6,1fr)}
+.agents button{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:58px;padding:0;border:0;background:none;font-size:14px;color:var(--soft)}
+.agents i{width:26px;height:26px;border-radius:50%;border:3px solid var(--c);background:#fff;transition:background .3s}
+.agents .on{color:var(--c);font-weight:600}.agents .on i{background:var(--c)}
+.agents button:hover i{background:var(--c)}
+#out{margin-top:14px;min-height:330px}
+#out li{display:grid;grid-template-columns:4px 1fr;gap:14px;padding:12px 0}
+#out li::before{content:"";background:var(--c);border-radius:2px}
+#out .src{font-size:14.5px;color:var(--soft)}#out .src b{color:var(--c);font-weight:600}
+.empty{padding:20px 0;color:var(--soft)}
+details{border-top:1px solid var(--line);padding-top:12px;font-size:15px;color:var(--soft)}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details p{margin-top:8px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:5px 12px 5px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink);font-weight:600}
+
+section.s{padding:84px 0 0}
+.s h2{font-size:clamp(30px,3.6vw,44px);font-weight:700;letter-spacing:-.015em}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:32px;padding:36px;background:var(--wash);border-radius:16px;align-items:center}
+.big h3,.three h3{font-size:25px;font-weight:600}
+.by{color:var(--soft);font-size:15.5px;margin-top:6px}
+.big p+p,.three p+p{margin-top:12px}
+.bars{display:grid;gap:18px}.bars div span{display:flex;justify-content:space-between;font-weight:500}
+.bars b{font:700 26px "Bricolage Grotesque",sans-serif}
+.bars i{display:block;height:20px;border-radius:4px;background:#b9b1d8;margin-top:4px}
+.bars .win i{background:var(--ai)}.bars .win b{color:var(--ai)}
+.bars p{font-size:14.5px;color:var(--soft)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:44px}
+.jobs{margin-top:28px}
+.jobs>li{display:grid;grid-template-columns:230px 1fr;gap:6px 40px;padding:24px 0;border-top:1px solid var(--line)}
+.jobs time,.when{color:var(--soft);font-variant-numeric:tabular-nums}
+.jobs h3{font-size:21px;font-weight:600}.jobs p{max-width:70ch;margin-top:6px}
+.jobs .when{margin-top:2px}.old li+li{margin-top:6px}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:64px}
+.cols h2{font-size:30px}
+dl{margin-top:20px;display:grid;gap:14px}dt{font-weight:600}dd{color:var(--soft)}
+.cert{margin-top:20px;display:grid;gap:10px}.cert span{color:var(--soft)}
+footer{background:var(--night);color:#fff;margin-top:96px;padding:64px 0}
+footer h2{font-size:clamp(32px,4.4vw,54px);font-weight:700;letter-spacing:-.02em;max-width:18ch}
+footer .mail{display:inline-block;margin-top:22px;font-size:22px;font-weight:600;color:#ffb454}
+footer ul{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px}
+@media(max-width:900px){.ask,.big,.three,.cols{grid-template-columns:minmax(0,1fr)}.ask{gap:36px;padding-top:20px;padding-bottom:48px}.big{padding:24px;gap:28px}.jobs>li{grid-template-columns:minmax(0,1fr)}section.s{padding-top:64px}.panel{margin:0 -8px;padding:20px 16px}#out{min-height:0}.agents button{font-size:13px}}
+@media(max-width:560px){.bar{gap:4px 24px}.bar strong{width:100%}.bars b{margin-left:12px}}
+@media(max-width:360px){.agents button{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
-<style>
-.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px max(3vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
-.top h1{font-size:clamp(20px,2.2vw,26px)}
-.top p{margin:0;color:var(--mute);font-size:15px}
-.top nav{margin-left:auto;display:flex;gap:8px}
-.top nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-size:15px}
-.top nav a.hi{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
-</style>
-<header class="top">
-  <div>
-    <h1>Hernan Rengel Chavez</h1>
-    <p>Senior software engineer · AI systems architect · Bolivia</p>
+<header class="hero">
+  <div class="wrap bar">
+    <strong>Hernan Rengel</strong>
+    <a href="#work">Work</a><a href="#experience">Experience</a><a href="Hernan_Rengel_CV.pdf">CV</a><a href="#contact">Contact</a>
   </div>
-  <nav>
-    <a href="https://www.linkedin.com/in/hernan-rengel-2a713370/" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="hi" href="mailto:hrengelc@gmail.com">hrengelc@gmail.com</a>
-  </nav>
+  <div class="wrap ask">
+    <div>
+      <h1>Don't read my CV. Ask my agents.</h1>
+      <p class="lead">I'm a senior AI engineer in Bolivia. I build LLM agents, retrieval systems and the backends that keep them reliable, and I work directly with the clients who use them.</p>
+      <form id="f" role="search">
+        <input id="q" name="q" autocomplete="off" maxlength="160" placeholder="Ask about my work" aria-label="Ask about my work">
+        <button class="go">Ask</button>
+      </form>
+      <div class="chips" id="chips"></div>
+      <div class="cta"><a href="Hernan_Rengel_CV.pdf">Read the CV anyway (PDF)</a><a href="mailto:hrengelc@gmail.com">Email me</a></div>
+    </div>
+    <section class="panel" aria-label="Answer">
+      <p class="asked" id="asked">What have you built with LLMs?</p>
+      <svg class="wires" id="wires" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="agents" id="agents"></div>
+      <div id="out" aria-live="polite"><ul>
+        <li data-a="ai"><div><p>Built hybrid search and reranking for a multi-agent platform used by car dealerships, raising Recall@5 from about 0.72 to 0.89.</p><p class="src">CodeRoad for Kenect, 2026</p></div></li>
+      </ul></div>
+      <details><summary>How this answer was found</summary>
+        <p>No LLM and no canned replies. Your question is scored against short facts about my work in two ways, by keywords (BM25) and by spelling similarity (letter trigrams). Reciprocal Rank Fusion merges both rankings, and each fact lights up the agent that owns it. It all runs in your browser.</p>
+        <div class="tw" id="trace"></div>
+      </details>
+    </section>
+  </div>
 </header>
 
-<style>
-.app{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);height:calc(100dvh - 73px);min-height:560px}
-.graph{position:relative;display:flex;flex-direction:column;border-right:1px solid var(--line);background:radial-gradient(circle at 50% 48%,#1b2130 0,var(--bg) 70%)}
-.graph h2{font-size:clamp(28px,3.4vw,44px);padding:24px max(3vw,16px) 0;max-width:16ch}
-.graph .sub{margin:10px max(3vw,16px) 0;color:var(--mute);max-width:46ch}
-#g{flex:1;width:100%;min-height:300px;display:block}
-#g text{font-family:Inter,sans-serif}
-#g .ag{cursor:pointer}
-#g .ring{opacity:0;transition:opacity .3s}
-#g .ag.on .ring,#g .or.on .ring{opacity:1}
-#g .ring{animation:pulse 1.2s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.25}}
-#g .ed{stroke:#2e3546;stroke-width:2;transition:stroke .3s,stroke-width .3s}
-#g .ed.on{stroke-width:3.5}
-#trace{margin:0;padding:12px max(3vw,16px) 16px;list-style:none;font-size:13px;color:var(--mute);height:92px;overflow:hidden;border-top:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end}
-#trace li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#trace b{font-weight:500}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);height:auto}.graph{border-right:0;border-bottom:1px solid var(--line)}#g{min-height:0;height:auto;aspect-ratio:520/420;max-height:430px}}
-</style>
-<main class="app">
-  <section class="graph" aria-label="Agent graph">
-    <h2>Don't read my CV. Ask my agents.</h2>
-    <p class="sub">Every question goes to an orchestrator, which routes it to the specialist that holds that part of my experience. Tap any agent to ask it directly.</p>
-    <svg id="g" viewBox="0 0 520 420" role="img" aria-label="Graph: you, an orchestrator, and six agents for frontend, backend, async, AI, cloud and leadership"></svg>
-    <ol id="trace" class="mono" aria-label="Routing log"></ol>
-  </section>
-
-<style>
-.chat{display:flex;flex-direction:column;background:var(--p1);height:100%;min-height:0}
-#msgs{flex:1;overflow-y:auto;padding:22px max(3vw,16px);display:flex;flex-direction:column;gap:16px}
-.m{max-width:620px}
-.m.u{align-self:flex-end;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:18px 18px 4px 18px;font-weight:500}
-.m.a{align-self:flex-start;background:var(--p2);padding:14px 18px;border-radius:4px 18px 18px 18px;border-left:3px solid var(--c)}
-.m.a .who{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--c);margin-bottom:6px}
-.m.a .who i{width:9px;height:9px;border-radius:50%;background:var(--c)}
-.m.a .who span{color:var(--mute);font-weight:400;font-size:13px}
-.m.a p{margin:0 0 .6em}.m.a p:last-child{margin:0}
-.m.a ul{margin:.2em 0 .6em;padding-left:1.1em}
-.m.a li{margin:.15em 0}
-.m.a b{color:#fff}
-.m.a a{color:var(--c)}
-.think{color:var(--mute);font-size:14px;display:flex;align-items:center;gap:8px}
-.think i{width:8px;height:8px;border-radius:50%;background:var(--c);animation:pulse .8s infinite}
-.dock{border-top:1px solid var(--line);padding:12px max(3vw,16px) 12px;background:var(--p1)}
-.chips{display:flex;gap:8px;padding-bottom:10px;scrollbar-width:thin}
-.chips button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;background:var(--p2);border:1px solid var(--line);font-size:14px;white-space:nowrap}
-.chips button:hover{border-color:var(--mute)}
-form{display:flex;gap:8px}
-#q{flex:1;min-height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,sans-serif}
-#q::placeholder{color:#6f788b}
-.go{min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--ai);color:#fff;font-weight:600}
-.note{margin:10px 0 0;font-size:13px;color:var(--mute)}
-@media(max-width:900px){.chat{height:auto}#msgs{min-height:420px;max-height:68vh}}
-</style>
-  <section class="chat" aria-label="Chat with the agents">
-    <div id="msgs" aria-live="polite"></div>
-    <div class="dock">
-      <div class="chips scroll" id="chips"></div>
-      <form id="f">
-        <input id="q" name="q" autocomplete="off" placeholder="Ask about AI, backend, scaling, leadership…" aria-label="Ask a question">
-        <button class="go" type="submit">Ask</button>
-      </form>
-      <p class="note">Scripted agents, no LLM behind them: every answer comes from my real experience.</p>
+<main class="wrap">
+<section class="s" id="work">
+  <h2>Selected work</h2>
+  <article class="big">
+    <div>
+      <h3>Search that finds the right page of the manual</h3>
+      <p class="by">CodeRoad for Kenect, 2026</p>
+      <p style="margin-top:16px">Dealership service teams ask about vehicle manuals, warranties and service documents. I built the retrieval behind the agents that answer them: semantic and full-text search in PostgreSQL, merged with rank fusion, then reordered by a reranker running locally.</p>
+      <p>To choose with evidence, I labeled about 120 automotive questions by hand and compared four configurations. The best one was selected for production.</p>
     </div>
-  </section>
+    <div class="bars">
+      <div><span>Semantic search alone <b>0.72</b></span><i style="width:72%"></i></div>
+      <div class="win"><span>Hybrid search with reranking <b>0.89</b></span><i style="width:89%"></i></div>
+      <p>Recall@5, approximate: the share of relevant documents found in the first five results.</p>
+    </div>
+  </article>
+  <div class="three">
+    <article><h3>Spend limits for an LLM API</h3><p class="by">Koombea for Multiverse Computing, since 2026</p><p style="margin-top:14px">Budgets per organization, department, member and tag, checked on each inference request. I worked on it from the spend counters to the React pages where customers manage them.</p></article>
+    <article><h3>A contract assistant for sales</h3><p class="by">CodeRoad for Kenect, 2026</p><p style="margin-top:14px">The sales team used to open documents one by one. Now they ask an agent built with Copilot Studio, which only answers from files each person is allowed to see.</p></article>
+    <article><h3>From monolith to queues</h3><p class="by">AssureSoft for RevolutionParts, 2023 to 2025</p><p style="margin-top:14px">I led eight engineers across Latin America and India as we split a legacy e-commerce monolith into queue-based services. Response times fell by about 60%.</p></article>
+  </div>
+</section>
+
+<section class="s" id="experience">
+  <h2>Experience</h2>
+  <ol class="jobs">
+    <li><p class="when">Oct 2026 to now</p><div><h3>Koombea, for Multiverse Computing</h3><p class="by">Senior Software Engineer</p><p>Billing, spend controls and the customer portal of an OpenAI-compatible inference API, with FastAPI, React and TypeScript. Also a public management API and internal tooling on Claude Code.</p></div></li>
+    <li><p class="when">Mar to Sep 2026</p><div><h3>CodeRoad, for Kenect</h3><p class="by">Senior Full-Stack Developer, contractor</p><p>Retrieval and evaluation for a LangGraph multi-agent platform, a Copilot Studio agent for sales, and single sign-on with Microsoft Entra ID, Google, SCIM and WorkOS.</p></div></li>
+    <li><p class="when">Apr 2023 to Dec 2025</p><div><h3>AssureSoft, for RevolutionParts</h3><p class="by">Software Engineer Team Lead</p><p>Led eight engineers, worked directly with clients, ran demos and handled critical incidents. Built MCP servers for error tracking and log analysis.</p></div></li>
+    <li><p class="when">Sep 2022 to Mar 2023</p><div><h3>RoadSync</h3><p class="by">Software Engineer</p><p>Payments and invoices for the trucking industry: Stripe webhooks, Celery and SQS pipelines, and AWS Lambda deployed with Terraform and CloudFormation.</p></div></li>
+    <li><p class="when">2017 to 2022</p><ul class="old"><li><b>Morf3D</b>, software engineer. Django and React for aerospace 3D printing.</li><li><b>Jalasoft</b>, cloud engineer. AWS infrastructure and monitoring training.</li><li><b>Medzoomer</b>, software engineer. Messaging and live delivery tracking.</li><li><b>Kruger Corp</b>, software engineer. React and Angular features.</li><li><b>Boxtribe</b>, software engineer. SMS and email engine, React Native apps.</li><li><b>Complete Transoft</b>, software engineer. Business-rule engine in Django.</li></ul></li>
+  </ol>
+</section>
+
+<section class="s cols">
+  <div><h2>What I work with</h2><dl>
+    <div><dt>AI</dt><dd>LangGraph, LangChain, CrewAI, MCP, OpenAI API, RAG, pgvector, reranking, LLM evaluation, Langfuse, Copilot Studio</dd></div>
+    <div><dt>Backend and data</dt><dd>Python, FastAPI, Django, Node.js, NestJS, PostgreSQL, Redis, Celery, Amazon SQS</dd></div>
+    <div><dt>Frontend</dt><dd>React, Next.js, TypeScript, TanStack Query</dd></div>
+    <div><dt>Cloud</dt><dd>AWS, Kubernetes, Docker, Terraform, CloudFormation, Ansible, GitLab CI, ArgoCD</dd></div>
+    <div><dt>Identity and payments</dt><dd>SSO, SCIM, OIDC, Microsoft Entra ID, WorkOS, Logto, Stripe</dd></div></dl></div>
+  <div><h2>Training</h2><ul class="cert">
+    <li>Model Context Protocol: Advanced Topics <span>Anthropic, 2026</span></li>
+    <li>Introduction to LangGraph <span>LangChain, 2026</span></li>
+    <li>Agent Observability and Evaluations <span>LangChain, 2026</span></li>
+    <li>Multi-Agent Systems with CrewAI <span>DeepLearning.AI, 2026</span></li>
+    <li>BSc in Engineering Technology <span>Universidad Católica Boliviana "San Pablo"</span></li>
+    <li>Spanish, native. English, C1.</li></ul></div>
+</section>
 </main>
 
+<footer id="contact"><div class="wrap">
+  <h2>Have an AI project that needs to reach production?</h2>
+  <a class="mail" href="mailto:hrengelc@gmail.com">hrengelc@gmail.com</a>
+  <ul><li><a href="https://www.linkedin.com/in/hernan-rengel-2a713370/">LinkedIn</a></li><li><a href="Hernan_Rengel_CV.pdf">CV (PDF)</a></li><li><a href="https://github.com/hernanrengel/hernanrengel.github.io">Source of this page</a></li></ul>
+</div></footer>
+
 <script>
-{
-const A={
- fe:{n:'Frontend agent',c:'var(--fe)',hex:'#ffcf6b',l:'Frontend',q:'What does he build on the frontend?'},
- be:{n:'Backend agent',c:'var(--be)',hex:'#6cc4ff',l:'Backend',q:'How does he design backends?'},
- as:{n:'Async agent',c:'var(--as)',hex:'#5fe0c3',l:'Async',q:'How does he handle scale?'},
- ai:{n:'AI agent',c:'var(--ai)',hex:'#ff6b57',l:'AI',q:'What has he built with LLMs?'},
- cl:{n:'Cloud agent',c:'var(--cl)',hex:'#b79cff',l:'Cloud',q:'Cloud and observability?'},
- ld:{n:'Lead agent',c:'var(--ld)',hex:'#ff8fc8',l:'Lead',q:'How does he lead teams?'},
- or:{n:'Orchestrator',c:'var(--or)',hex:'#ffffff',l:'Orchestrator'}
-};
-const I={
- who:{to:['ld'],k:/who|about|hernan|yourself|intro|summary|hello|hi\b|hey/,
-  h:`<p><b>Senior Software Engineer and AI systems architect</b> with 9+ years building scalable, LLM-powered applications and AI-native architectures.</p><p>Today he leads engineering teams at <b>AssureSoft</b>. He pairs a deep backend foundation (Python, Node.js/NestJS, PostgreSQL) with Domain-Driven Design and an AI-first way of working.</p><p>Based in Bolivia. Spanish native, English C1.</p>`},
- ai:{to:['ai'],k:/\bai\b|llm|agent|rag|langgraph|langchain|mcp|gpt|claude|embedding|vector|ml|machine|crew|n8n/,
-  h:`<p>My specialty: <b>multi-agent systems, complex RAG pipelines and agentic workflows</b> with LangChain, LangGraph and custom MCP integrations.</p><ul><li>At AssureSoft, designed agentic patterns and RAG pipelines that run in production.</li><li>Re-architected legacy monoliths into queue-based systems built to carry heavy LLM workloads in parallel.</li><li>Vector databases, embedding ingestion and metadata communication between agents.</li></ul><p>2026 training: MCP Advanced Topics (Anthropic), multi-agent systems with CrewAI (DeepLearning.AI), LangGraph and agent observability and evaluations (LangChain).</p>`},
- be:{to:['be'],k:/backend|back-end|api|node|nest|python|django|fastapi|flask|express|ddd|domain|microservice|monolith|architecture|design/,
-  h:`<p><b>Python</b> (Django, FastAPI, Flask) and <b>Node.js / NestJS</b> at an advanced level. Domains modelled with DDD: modular monoliths or microservices, whichever fits the problem.</p><ul><li><b>RoadSync</b>: fault-tolerant, domain-driven wrappers over financial, logistics and operational APIs, with strict error handling, rate limiting and retries on every external dependency.</li><li><b>Complete Transoft</b>: a business-rules decision engine that let clients customise their own workflows, in software used by high-volume clients.</li></ul>`},
- as:{to:['as','be'],k:/async|queue|scale|scaling|performance|parallel|event|throughput|worker|job|pipeline|reliab|cost/,
-  h:`<p>Heavy work goes to queues, so nothing waits on it.</p><ul><li><b>AssureSoft</b>: moved legacy monoliths to queue-based asynchronous architectures for massive parallel execution.</li><li><b>RoadSync</b>: Python async pipelines with distributed task queues and event-driven patterns for heavy transactional processing. Decoupling core services removed single points of failure and lowered cloud costs.</li><li><b>Medzoomer</b>: endpoints for asynchronous messaging and real-time delivery tracking. <b>Boxtribe</b>: an SMS and email engine in Node.js.</li></ul>`},
- cl:{to:['cl'],k:/cloud|aws|infra|devops|docker|kubernetes|k8s|ci|cd|observab|monitor|logging|grafana|postgres|mysql|database|sql/,
-  h:`<ul><li><b>Jalasoft</b>: highly available AWS infrastructure with modular VPC networking, multi-AZ deployments and secure security groups. Lead instructor for <b>Logging &amp; Monitoring</b>, setting KPI and alerting standards across product groups.</li><li><b>Morf3D</b>: data pipelines into PostgreSQL, with Grafana and custom telemetry tracking pipeline health and queue latency.</li></ul><p>Daily tools: Docker, Kubernetes, CI/CD, PostgreSQL, MySQL, Git.</p>`},
- fe:{to:['fe'],k:/front|react|vue|nuxt|next|angular|ui|typescript|redux|mobile|native|swift|ios|android/,
-  h:`<p>React, Next.js, Vue.js, Nuxt.js, TypeScript and Redux.</p><ul><li><b>Morf3D</b>: enterprise features with React and Redux-Saga, keeping state predictable on complex data-driven dashboards.</li><li><b>Kruger Corp</b>: custom features in React and Angular, moving workflows toward Vue.js.</li><li><b>Boxtribe</b>: redesigned native apps in Swift and Java and built new cross-platform apps in React Native.</li></ul>`},
- ld:{to:['ld','ai'],k:/lead|team|manag|mentor|culture|cto|product|people|soft|productiv|cursor|copilot/,
-  h:`<p><b>Team lead at AssureSoft since April 2023.</b></p><ul><li>Leads cross-functional teams on high-throughput, AI-native and domain-driven systems.</li><li>Works directly with CTOs and product leadership to turn AI roadmaps into decoupled, maintainable plans.</li><li>Built an AI-first engineering culture: Claude Code, Cursor and custom agents to speed up delivery, generate tests and keep docs current.</li><li>Mentors engineers in Python, Node.js/NestJS and React/Vue.</li></ul>`},
- cv:{to:['ld','be','cl'],k:/career|experience|job|work|compan|history|timeline|years|cv|resume|where/,
-  h:`<p>9+ years, 8 companies:</p><ul><li><b>AssureSoft</b> · team lead · 2023 – now</li><li><b>RoadSync</b> · 2022 – 2023</li><li><b>Morf3D</b> · 2022</li><li><b>Jalasoft</b> · cloud engineer · 2021 – 2022</li><li><b>Medzoomer</b> · 2021 – 2022</li><li><b>Kruger Corp</b> · 2020 – 2021</li><li><b>Boxtribe</b> · remote · 2019 – 2020</li><li><b>Complete Transoft</b> · 2017 – 2019</li></ul>`},
- ed:{to:['ld'],k:/educat|study|degree|universit|language|english|spanish|cert|course|learn/,
-  h:`<p><b>Universidad Católica Boliviana "San Pablo"</b>, La Paz: BSc in Engineering Technology.</p><p>Languages: Spanish (native), English (C1).</p><p>Certifications: MCP Advanced Topics (Anthropic, 2026), Multi-Agent Systems with CrewAI (DeepLearning.AI, 2026), Introduction to LangGraph and Agent Observability &amp; Evaluations (LangChain, 2026), n8n Level 2 and n8n Zero to Hero (2026), Golang Fundamentals (2020).</p>`},
- ct:{to:['ld'],k:/contact|hire|email|mail|reach|linkedin|available|talk|call|job offer/,
-  h:`<p>Happy to talk about agents, queues or a domain that needs untangling.</p><p>Email: <b>hrengelc@gmail.com</b><br><a href="https://www.linkedin.com/in/hernan-rengel-2a713370/" target="_blank" rel="noopener">LinkedIn profile</a></p>`},
- no:{to:[],h:`<p>No agent owns that yet. Try asking about AI, backend, scaling, cloud, frontend, leadership, career or how to contact Hernan.</p>`}
-};
-const chips=[['What has he built with LLMs?','ai'],['How does he handle scale?','as'],['How does he lead teams?','ld'],['Show me his career','cv'],['Backend design?','be'],['Cloud and observability?','cl'],['Frontend work?','fe'],['Education & languages','ed'],['How do I contact him?','ct']];
-
-const route=q=>{const s=q.toLowerCase();for(const k of['ct','ai','as','cl','fe','be','ld','ed','cv','who'])if(I[k].k.test(s))return k;return'no'};
-
-/* graph */
-const g=document.getElementById('g');
-const P={you:[260,46],or:[260,196],fe:[72,180],be:[72,280],as:[188,352],ai:[332,352],cl:[448,280],ld:[448,180]};
-const AG=['fe','be','as','ai','cl','ld'];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let h='';
-h+=`<line class="ed" id="e-you" x1="${P.you[0]}" y1="${P.you[1]}" x2="${P.or[0]}" y2="${P.or[1]}"/>`;
-AG.forEach(k=>h+=`<line class="ed" id="e-${k}" x1="${P.or[0]}" y1="${P.or[1]}" x2="${P[k][0]}" y2="${P[k][1]}"/>`);
-h+=`<g><rect x="210" y="26" width="100" height="40" rx="20" fill="#eef1f6"/><text x="260" y="52" text-anchor="middle" font-size="17" font-weight="600" fill="#0f1218">You</text></g>`;
-h+=`<g class="or" id="n-or"><circle class="ring" cx="260" cy="196" r="54" fill="none" stroke="#fff" stroke-width="2"/><circle cx="264" cy="202" r="42" fill="#07090d"/><circle cx="260" cy="196" r="42" fill="#232a3a" stroke="#4a5368" stroke-width="2"/><circle cx="260" cy="196" r="30" fill="#2f3850"/><path d="M247 190 h26 M247 202 h26 M253 184 v24 M267 184 v24" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".85"/><text x="260" y="262" text-anchor="middle" font-size="16" font-weight="600" fill="#fff">Orchestrator</text></g>`;
-AG.forEach(k=>{const[x,y]=P[k],a=A[k];
- h+=`<g class="ag" id="n-${k}" data-k="${k}" tabindex="0" role="button" aria-label="Ask the ${a.n}">
- <circle class="ring" cx="${x}" cy="${y}" r="40" fill="none" stroke="${a.hex}" stroke-width="2"/>
- <circle cx="${x+3}" cy="${y+5}" r="30" fill="#07090d"/>
- <circle cx="${x}" cy="${y}" r="30" fill="${a.hex}"/>
- <circle cx="${x}" cy="${y+6}" r="22" fill="#000" opacity=".12"/>
- <circle cx="${x-9}" cy="${y-10}" r="7" fill="#fff" opacity=".45"/>
- <text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="700" fill="#0f1218">${a.l.slice(0,2)}</text>
- <text x="${x}" y="${y+52}" text-anchor="middle" font-size="16" font-weight="600" fill="${a.hex}">${a.l}</text></g>`});
-h+=`<circle id="pk" r="7" fill="#fff" opacity="0"/>`;
-g.innerHTML=h;
-const pk=g.querySelector('#pk');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
-const fly=(a,b,col)=>new Promise(res=>{
-  if(reduce){res();return}
-  pk.setAttribute('fill',col);pk.setAttribute('opacity',1);const t0=performance.now(),D=420;
-  const st=n=>{const t=Math.min(1,(n-t0)/D),e=t*(2-t);pk.setAttribute('cx',a[0]+(b[0]-a[0])*e);pk.setAttribute('cy',a[1]+(b[1]-a[1])*e);t<1?requestAnimationFrame(st):(pk.setAttribute('opacity',0),res())};
-  requestAnimationFrame(st)});
-const lit=(id,col,on)=>{const e=g.querySelector('#e-'+id);if(!e)return;e.classList.toggle('on',on);e.style.stroke=on?col:''};
-const node=(k,on)=>g.querySelector('#n-'+k)?.classList.toggle('on',on);
-const clear=()=>{['you',...AG].forEach(k=>lit(k,'',false));['or',...AG].forEach(k=>node(k,false))};
-
-/* trace */
-const tr=document.getElementById('trace');
-const log=(html)=>{const li=document.createElement('li');li.innerHTML=html;tr.append(li);while(tr.children.length>4)tr.firstChild.remove()};
-const tag=k=>`<b style="color:${A[k].hex}">${k==='or'?'orchestrator':A[k].l.toLowerCase()+'_agent'}</b>`;
-
-/* chat */
-const box=document.getElementById('msgs');
-const addU=q=>{const d=document.createElement('div');d.className='m u';d.textContent=q;box.append(d);box.scrollTop=box.scrollHeight};
-const addA=(k,html,via)=>{const d=document.createElement('div');d.className='m a';d.style.setProperty('--c',A[k].c);
-  d.innerHTML=`<div class="who"><i></i>${A[k].n}${via?`<span>with ${via}</span>`:''}</div>${html}`;box.append(d);box.scrollTop=box.scrollHeight;return d};
-const thinking=k=>{const d=document.createElement('div');d.className='think';d.style.setProperty('--c',A[k].c);d.innerHTML=`<i></i>${A[k].n} is thinking…`;box.append(d);box.scrollTop=box.scrollHeight;return d};
-
-let busy=false,hist=[];
-async function ask(q,force,instant){
-  if(busy&&!instant)return;busy=true;
-  const k=force||route(q),it=I[k];
-  hist.push({q,k});save();
-  addU(q);
-  if(instant){const lead=it.to[0]||'or';addA(lead,it.h,it.to.slice(1).map(x=>A[x].l).join(', '));busy=false;return}
-  clear();lit('you','#eef1f6',true);await fly(P.you,P.or,'#eef1f6');node('or',true);
-  log(`you → ${tag('or')} <span>"${esc(q.slice(0,40))}"</span>`);
-  await wait(350);
-  if(!it.to.length){log(`${tag('or')} → no route`);addA('or',it.h);node('or',false);busy=false;return}
-  log(`${tag('or')} → ${it.to.map(tag).join(' + ')}`);
-  await Promise.all(it.to.map(x=>{lit(x,A[x].hex,true);return fly(P.or,P[x],A[x].hex).then(()=>node(x,true))}));
-  const t=thinking(it.to[0]);await wait(700);t.remove();
-  addA(it.to[0],it.h,it.to.slice(1).map(x=>A[x].l).join(', '));
-  log(`${tag(it.to[0])} → you <span>200 OK</span>`);
-  node('or',false);await wait(900);it.to.forEach(x=>node(x,false));busy=false;
+(()=>{
+const AG={ai:'AI',be:'Backend',as:'Async',fe:'Frontend',cl:'Cloud',ld:'Lead'},KEYS=Object.keys(AG);
+const K='CodeRoad for Kenect, 2026',M='Koombea for Multiverse Computing, since October 2026',R='AssureSoft for RevolutionParts, 2023 to 2025',S='RoadSync, 2022 to 2023';
+// agent, text, source, extra search terms
+const F=[
+['ai','Built hybrid search for a multi-agent platform used by car dealerships: pgvector and PostgreSQL full-text search, merged with rank fusion.',K,'llm llms built llm rag retrieval semantic embeddings vector langgraph langchain built ai agents rrf'],
+['ai','Labeled about 120 questions and compared four retrieval setups. Hybrid search with reranking won, raising Recall@5 from about 0.72 to 0.89.',K,'llm llms rag evaluation evals benchmark metrics quality mrr ndcg measure test results accuracy'],
+['ai','Added a BGE reranker running locally, to handle several languages, control inference cost and keep data private.',K,'llm rag reranking privacy cross-encoder multilingual model'],
+['ai','Built a Copilot Studio agent the sales team uses every day to ask about contracts and SharePoint documents, respecting who can see what.',K,'llm llms built microsoft chatbot assistant permissions ai agents'],
+['ai','Traced retrieval, latency and LLM runs with Langfuse.',K,'observability tracing monitoring debugging'],
+['ai','Built MCP servers for error tracking and log analysis.',R,'llm llms built model context protocol tools claude ai agents'],
+['ai','Built internal tooling on Claude Code, including custom skills and guardrail hooks that block unauthorized actions.',M,'llm agentic ai agents cursor copilot safety'],
+['be','Build billing and spend controls checked on each LLM inference request, with idempotent wallet debits, retries and reconciliation.',M,'backend api python fastapi payments budgets reliability design money'],
+['be','Shipped a public management API with service accounts, and integrated Stripe, OpenMeter and Logto.',M,'backend rest oidc rbac authentication design python fastapi'],
+['be','Delivered single sign-on with Microsoft Entra ID and Google, SCIM user provisioning, WorkOS sessions and Supabase.',K,'backend sso security login authentication identity enterprise'],
+['be','Integrated Stripe payments and invoices through webhooks, with a local event history to avoid needless API calls.',S,'backend payment billing python'],
+['be','Built a business-rule engine and enterprise applications with Django and Spring.','Complete Transoft, 2017 to 2019','backend python java rules design'],
+['as','Led the move from a legacy monolith to queue-based services, cutting response times by about 60%.',R,'async scale scaling scalability performance latency microservices ddd domain architecture migration backend design faster speed'],
+['as','Ran payment and invoice pipelines with Celery and Amazon SQS, using rate limits, retries and strict error handling.',S,'async queue queues scale scaling workers jobs python reliability parallel'],
+['as','Built an SMS and email messaging engine in Node.js.','Boxtribe, 2019 to 2020','async javascript twilio messages'],
+['as','Built endpoints for asynchronous messaging and live delivery tracking.','Medzoomer, 2021 to 2022','async realtime real-time'],
+['fe','Built the budgets pages, usage views, invoice downloads and alerts bell of a customer portal with React 19, TypeScript and TanStack Query.',M,'frontend ui interface web dashboard next javascript'],
+['fe','Delivered features with React and Redux-Saga for data-heavy dashboards in aerospace 3D printing.','Morf3D, 2022','frontend ui javascript django web'],
+['fe','Built native and React Native mobile apps.','Boxtribe, 2019 to 2020','frontend ios android swift'],
+['fe','Developed web features with React and Angular.','Kruger Corp, 2020 to 2021','frontend javascript vue ui'],
+['cl','Support releases on AWS with GitLab CI, Octopus Deploy and ArgoCD.',M,'cloud devops deploy deployment kubernetes docker cicd infrastructure'],
+['cl','Deployed AWS Lambda with Terraform and CloudFormation, and configured environments with Ansible.',S,'cloud devops infrastructure serverless iac'],
+['cl','Designed highly available AWS infrastructure and taught engineering teams logging and monitoring.','Jalasoft, 2021 to 2022','cloud devops vpc observability alerting training kubernetes'],
+['ld','Led eight engineers across Latin America and India, and turned roadmaps into technical plans with CTOs and product leaders.',R,'lead leadership team manage management mentor mentoring people remote'],
+['ld','Led P0 and P1 incidents, fixing hands-on while guiding the team and keeping the client informed.',R,'lead leadership team outage emergency support production customer clients pressure on-call'],
+['ld','Ran client demos and wrote guides for both technical and non-technical readers.',R,'customer customers communication stakeholders presentation documentation clients forward deployed'],
+['ld','Now a senior engineer at Koombea for Multiverse Computing. Before that: CodeRoad, AssureSoft, RoadSync, Morf3D, Jalasoft, Medzoomer, Kruger, Boxtribe and Complete Transoft.','Career, 2017 to now','career experience history jobs companies worked work years current resume cv who about yourself hernan'],
+['ld','Studied Engineering Technology at Universidad Católica Boliviana. Native Spanish, C1 English.','Education and languages','education study degree university language languages speak bolivia where based location'],
+['ld','Certified in MCP (Anthropic), LangGraph and agent observability (LangChain) and CrewAI (DeepLearning.AI).','Training, 2026','certifications certificates certified courses education learning'],
+['ld','Write to <a href="mailto:hrengelc@gmail.com">hrengelc@gmail.com</a> or find me on <a href="https://www.linkedin.com/in/hernan-rengel-2a713370/">LinkedIn</a>.','Contact','contact hire hiring email reach talk call available availability']
+];
+const STOP=new Set('a an and are as at be been by can could did do does for from had has have he her hernan him his how i in is it its me my of on or she so tell that the their them they this to us was we were what when which who with would you your about any show give some use used using know handle'.split(' '));
+const ES={experiencia:'experience',nube:'cloud',equipo:'team',lider:'lead',liderazgo:'leadership',pagos:'payments',contacto:'contact',correo:'email',estudios:'education',idiomas:'languages',agentes:'agents',busqueda:'search',incidentes:'incidents',clientes:'clients',certificaciones:'certifications',trabajo:'work',ia:'ai',escala:'scale',colas:'queues'};
+const stem=w=>w.length>4?w.replace(/(ations?|ated?|ates|ing|ed|es|s|e)$/,''):w.replace(/^(\w{3})s$/,'$1');
+const norm=s=>s.replace(/<[^>]+>/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ci\/cd/g,'cicd');
+const words=s=>(norm(s).match(/[a-z0-9]+/g)||[]);
+const toks=s=>words(s).map(w=>ES[w]||w).filter(w=>!STOP.has(w)).map(stem);
+const grams=w=>{const p=` ${w} `,o=new Set;for(let i=0;i<p.length-2;i++)o.add(p.slice(i,i+3));return o};
+const D=F.map(([a,t,s,k])=>{const w=toks(`${t} ${s} ${k} ${k} ${AG[a]}`),tf={};w.forEach(x=>tf[x]=(tf[x]||0)+1);return{a,t,s,len:w.length,tf,g:Object.keys(tf).map(grams)}});
+const avg=D.reduce((n,d)=>n+d.len,0)/D.length,df={};D.forEach(d=>Object.keys(d.tf).forEach(w=>df[w]=(df[w]||0)+1));
+const bm25=(q,d)=>q.reduce((n,w)=>{const f=d.tf[w];return f?n+Math.log(1+(D.length-df[w]+.5)/(df[w]+.5))*f*2.2/(f+1.2*(.25+.75*d.len/avg)):n},0);
+const dice=(a,b)=>{let n=0;a.forEach(x=>b.has(x)&&n++);return 2*n/(a.size+b.size)};
+const fuzzy=(q,d)=>{const s=q.map(w=>{const v=Math.max(...d.g.map(g=>dice(w,g)));return v>=.6?v:0});return s.reduce((x,y)=>x+y,0)/(q.length||1)};
+const rank=f=>{const r=new Map;D.map((d,i)=>[i,f(d)]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]).forEach((x,n)=>r.set(x[0],n+1));return r};
+function search(text){
+  let q=[...new Set(toks(text))];
+  if(!q.length&&/\b(who|hernan|you|yourself)\b/.test(norm(text)))q=['career'];
+  const g=q.map(grams),kw=rank(d=>bm25(q,d)),fz=rank(d=>fuzzy(g,d));
+  return [...new Set([...kw.keys(),...fz.keys()])].map(i=>({...D[i],kw:kw.get(i),fz:fz.get(i),score:(kw.has(i)?1/(60+kw.get(i)):0)+(fz.has(i)?1/(60+fz.get(i)):0)})).sort((x,y)=>y.score-x.score).slice(0,4);
 }
-
-document.getElementById('chips').innerHTML=chips.map(([t,k],i)=>`<button type="button" data-i="${i}">${t}</button>`).join('');
-document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const[t,k]=chips[b.dataset.i];ask(t,k)});
-const f=document.getElementById('f'),qi=document.getElementById('q');
-f.addEventListener('submit',e=>{e.preventDefault();const q=qi.value.trim();if(!q||busy)return;qi.value='';save();ask(q)});
-qi.addEventListener('input',()=>save());
-g.querySelectorAll('.ag').forEach(n=>{const go=()=>{const k=n.dataset.k;ask(A[k].q,k==='ld'?'ld':k)};
-  n.addEventListener('click',go);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
-
-function save(){try{window.claude?.hot?.snapshot(()=>({hist,draft:qi.value}))}catch(e){}}
-function start(d){
-  d=d||{};
-  if(d.hist&&d.hist.length){d.hist.forEach(x=>ask(x.q,x.k,true));hist=d.hist.slice();if(d.draft)qi.value=d.draft;log(`${tag('or')} ready · ${hist.length} messages restored`);return}
-  /* opens mid-conversation */
-  ask('Who is Hernan?','who',true);
-  log(`${tag('or')} online · 6 agents registered`);
-  setTimeout(()=>ask('What has he built with LLMs?','ai'),900);
+const $=id=>document.getElementById(id);
+$('agents').innerHTML=KEYS.map(k=>`<button type="button" data-a="${k}" aria-label="Ask the ${AG[k]} agent"><i></i>${AG[k]}</button>`).join('');
+$('chips').innerHTML=['What have you built with LLMs?','How do you evaluate RAG?','How do you handle scale?','How do you lead a team?','What do you do on the frontend?'].map(t=>`<button type="button">${t}</button>`).join('');
+function show(title,hits,direct){
+  $('asked').textContent=title;
+  const on=new Set(hits.map(h=>h.a));
+  $('wires').innerHTML=KEYS.map((k,i)=>{const x=50+100*i;return`<path data-a="${k}" pathLength="1" class="${on.has(k)?'on':''}" d="M300 0C300 34 ${x} 20 ${x} 56"/>`}).sort((a,b)=>a.includes('"on"')-b.includes('"on"')).join('');
+  document.querySelectorAll('#agents button').forEach(b=>b.classList.toggle('on',on.has(b.dataset.a)));
+  $('out').innerHTML=hits.length?`<ul>${hits.map(h=>`<li data-a="${h.a}"><div><p>${h.t}</p><p class="src"><b>${AG[h.a]}</b>, ${h.s}</p></div></li>`).join('')}</ul>`:`<p class="empty">Nothing in my experience matches that. Try a technology, such as Kubernetes or Stripe, or a topic like incidents or payments. You can also <a href="mailto:hrengelc@gmail.com">ask me by email</a>.</p>`;
+  $('trace').innerHTML=direct?'<p>You picked an agent, so these are its facts, with no search.</p>':hits.length?`<table><tr><th>Fact</th><th>Keyword rank</th><th>Spelling rank</th><th>Fused score</th></tr>${hits.map(h=>`<tr><td>${h.t.replace(/<[^>]+>/g,'').slice(0,46)}…</td><td>${h.kw||'none'}</td><td>${h.fz||'none'}</td><td>${h.score.toFixed(4)}</td></tr>`).join('')}</table>`:'';
 }
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
-}
+const ask=(t,move)=>{show(t,search(t));if(move&&innerWidth<=900)document.querySelector('.panel').scrollIntoView()};
+$('f').addEventListener('submit',e=>{e.preventDefault();const t=$('q').value.trim();if(t)ask(t,true);else $('q').focus()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('q').value=b.textContent;ask(b.textContent,true)}});
+$('agents').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(`Everything the ${AG[b.dataset.a]} agent knows`,D.filter(d=>d.a===b.dataset.a),true)});
+const q0=new URLSearchParams(location.search).get('q');
+if(q0)$('q').value=q0.slice(0,160);
+ask(q0?q0.slice(0,160):'What have you built with LLMs?');
+window.__search=search;
+})();
 </script>
 </body>
 </html>
